@@ -1,0 +1,30 @@
+{
+  "name": "formidable-ship-at-dawn",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A 96-second 2D flight across Bucharest with AI couriers, four difficulties and shareable ghosts.",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "vite --port 5317 --strictPort",
+    "check": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "build": "npm run check && vite build",
+    "preview": "vite preview --port 6317 --strictPort",
+    "portable": "node scripts/portable.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "release": "npm run test && npm run build && npm run portable && npm run smoke && node scripts/modes.mjs",
+    "kit": "node scripts/kit.mjs"
+  },
+  "dependencies": {
+    "phaser": "4.3.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.66.0",
+    "typescript": "5.9.3",
+    "vite": "8.4.4"
+  }
+}

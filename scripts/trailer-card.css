@@ -1,0 +1,69 @@
+/* Capture-only typography. Keep the actual scene, title art and in-game HUD. */
+body[data-state="title"] .title-links,
+body[data-state="title"] .main-actions,
+body[data-state="title"] #record,
+body[data-state="title"] #route,
+body[data-state="title"] .tools-right,
+body[data-state="result"] .tools-right,
+body[data-state="finale"] #tools,
+body[data-closeup] #ui { display:none !important }
+
+body[data-state="title"] #tools { top:6.4vh }
+body[data-state="title"] .brand { font-size:1.26vw }
+body[data-state="title"] .brand img { width:5vw }
+#title { top:49%; transform:translateY(-46%) }
+#title h1 {
+  position:relative;
+  transform-origin:38% 50%;
+  width:44vw;
+  margin-left:-2%;
+}
+#title h1::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(112deg,transparent 42%,#fffaca85 50%,transparent 57%);
+  background-size:280% 100%;
+  background-position:var(--glint) center;
+  mask:url('/brand/ship-at-dawn.svg') center/contain no-repeat;
+}
+#title #tagline {
+  max-width:23ch;
+  text-wrap:balance;
+  font-size:1.9vw;
+  letter-spacing:-.046em;
+  text-shadow:0 2px 6px #050728, 0 1px 14px #050728;
+}
+#tagline b { color:var(--gold) }
+@media (orientation: portrait) {
+  #title {top:0;transform:none}
+  #title h1 {position:absolute;width:77vw;top:14svh;margin:0}
+  .title-menu {bottom:15svh}
+  #title #tagline {font-size:5.25vw;margin:auto}
+  #title::before {inset:57% 0 0;background:linear-gradient(transparent,#070725ba 55%,#070820dd)}
+  body[data-state=title] #tools {top:6svh}
+  body[data-state=title] .brand {font-size:2.8vw}
+  body[data-state=title] .brand img {width:11vw}
+  body[data-state=play] #tools,#stack,#dash,
+  body:not([data-shot=streak]) .score-deck,body:not([data-shot=gate]) .objective {display:none!important}
+  :is(.objective,.score-deck) {top:14svh;left:50%;transform:translateX(-50%)}
+  .score-deck {width:max-content}
+  .score {font-size:8vw}
+  .streak {justify-content:center;font-size:4vw}
+  .payload {font-size:5.7vw}
+  .objective-label {font-size:3.3vw}
+  .bottom {justify-content:center;bottom:15svh}
+  #radio {max-width:90vw;text-align:center;font-size:4.15vw}
+  #radio b {font-size:3.5vw}
+  #announcement {top:12svh}
+  #announcement small {font-size:3.4vw}
+  #announcement b {font-size:10vw}
+  .gate-label {font-size:3.55vw;margin-left:-3vw}
+  body[data-state=result] :is(.main-actions,.end-links,#tools) {display:none}
+  #ending {padding-top:12svh;padding-bottom:15svh}
+  .eyebrow {font-size:3.55vw}
+  .tally strong {font-size:8.5vw}
+  .tally span {font-size:3.3vw}
+  #post {font-size:4.3vw}
+  #result-stack {font-size:3.45vw}
+}
